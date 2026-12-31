@@ -8,10 +8,14 @@ export default async function ParentDashboard() {
 
   if (!parent) {
     return (
-      <div>
-        <h1 className="text-2xl font-bold">Parent Dashboard</h1>
-        <p className="mt-2 text-gray-600">Signed in as {session.email}</p>
-        <p className="mt-4 text-gray-500">No parent record linked to this account.</p>
+      <div className="space-y-4">
+        <h1 className="text-2xl font-bold text-slate-900">Parent Dashboard</h1>
+        <p className="text-sm text-slate-600">Signed in as {session.email}</p>
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <p className="text-sm text-slate-500">
+            No parent record linked to this account.
+          </p>
+        </div>
       </div>
     );
   }
@@ -20,14 +24,23 @@ export default async function ParentDashboard() {
   const childIds = links.map((l) => l.studentId);
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold">Parent Dashboard</h1>
-      <p className="mt-2 text-gray-600">Signed in as {session.email}</p>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">Parent Dashboard</h1>
+        <p className="mt-1 text-sm text-slate-600">
+          Signed in as{' '}
+          <span className="font-medium text-slate-800">{session.email}</span>
+        </p>
+      </div>
 
       {childIds.length === 0 ? (
-        <p className="mt-4 text-gray-500">No children linked to this account yet.</p>
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <p className="text-sm text-slate-500">
+            No children linked to this account yet.
+          </p>
+        </div>
       ) : (
-        <div className="mt-6 space-y-8">
+        <div className="space-y-8">
           {await Promise.all(
             childIds.map(async (studentId) => {
               const student = await db.orm.Student.where({ id: studentId }).first();
@@ -38,60 +51,106 @@ export default async function ParentDashboard() {
               const attendance = await db.orm.Attendance.where({ studentId }).all();
 
               return (
-                <div key={studentId} className="border rounded p-4">
-                  <h2 className="text-lg font-semibold">
-                    {user?.email ?? studentId}
-                  </h2>
+                <div key={studentId} className="space-y-4">
+                  <div>
+                    <h2 className="text-lg font-semibold text-slate-900">
+                      {user?.email ?? studentId}
+                    </h2>
+                  </div>
 
-                  <h3 className="font-semibold mt-4 mb-2 text-sm">Grades</h3>
-                  {grades.length === 0 ? (
-                    <p className="text-gray-500 text-sm">No grades yet.</p>
-                  ) : (
-                    <table className="w-full border-collapse text-sm">
-                      <thead>
-                        <tr className="border-b text-left">
-                          <th className="py-2">Subject</th>
-                          <th className="py-2">Score</th>
-                          <th className="py-2">Date</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {grades.map((g) => (
-                          <tr key={g.id} className="border-b">
-                            <td className="py-2">{g.subject}</td>
-                            <td className="py-2">{g.score}</td>
-                            <td className="py-2">
-                              {new Date(g.examDate).toLocaleDateString()}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                  <div className="grid gap-6 lg:grid-cols-2">
+                    {/* Grades */}
+                    <div className="rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-200">
+                      <div className="px-4 pt-4">
+                        <h3 className="text-sm font-semibold text-slate-700">
+                          Grades
+                        </h3>
+                      </div>
 
-                  <h3 className="font-semibold mt-4 mb-2 text-sm">Attendance</h3>
-                  {attendance.length === 0 ? (
-                    <p className="text-gray-500 text-sm">No attendance yet.</p>
-                  ) : (
-                    <table className="w-full border-collapse text-sm">
-                      <thead>
-                        <tr className="border-b text-left">
-                          <th className="py-2">Date</th>
-                          <th className="py-2">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {attendance.map((a) => (
-                          <tr key={a.id} className="border-b">
-                            <td className="py-2">
-                              {new Date(a.date).toLocaleDateString()}
-                            </td>
-                            <td className="py-2">{a.status}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                      {grades.length === 0 ? (
+                        <p className="p-6 text-sm text-slate-500">
+                          No grades yet.
+                        </p>
+                      ) : (
+                        <table className="mt-2 w-full border-collapse text-sm">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-left text-slate-500">
+                              <th className="px-4 py-3 font-medium">Subject</th>
+                              <th className="px-4 py-3 font-medium">Score</th>
+                              <th className="px-4 py-3 font-medium">Date</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {grades.map((g) => (
+                              <tr
+                                key={g.id}
+                                className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                              >
+                                <td className="px-4 py-3 text-slate-800">
+                                  {g.subject}
+                                </td>
+                                <td className="px-4 py-3 font-medium text-slate-800">
+                                  {g.score}
+                                </td>
+                                <td className="px-4 py-3 text-slate-600">
+                                  {new Date(g.examDate).toLocaleDateString()}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+
+                    {/* Attendance */}
+                    <div className="rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-200">
+                      <div className="px-4 pt-4">
+                        <h3 className="text-sm font-semibold text-slate-700">
+                          Attendance
+                        </h3>
+                      </div>
+
+                      {attendance.length === 0 ? (
+                        <p className="p-6 text-sm text-slate-500">
+                          No attendance yet.
+                        </p>
+                      ) : (
+                        <table className="mt-2 w-full border-collapse text-sm">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-left text-slate-500">
+                              <th className="px-4 py-3 font-medium">Date</th>
+                              <th className="px-4 py-3 font-medium">Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {attendance.map((a) => (
+                              <tr
+                                key={a.id}
+                                className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                              >
+                                <td className="px-4 py-3 text-slate-600">
+                                  {new Date(a.date).toLocaleDateString()}
+                                </td>
+                                <td className="px-4 py-3">
+                                  <span
+                                    className={
+                                      a.status === 'PRESENT'
+                                        ? 'rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700'
+                                        : a.status === 'ABSENT'
+                                        ? 'rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700'
+                                        : 'rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700'
+                                    }
+                                  >
+                                    {a.status}
+                                  </span>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+                  </div>
                 </div>
               );
             })

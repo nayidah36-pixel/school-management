@@ -50,6 +50,10 @@ export default async function StudentsPage() {
                   className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
                 >
                   <td className="px-4 py-3 font-medium text-slate-800">
+                    <Link 
+                    href={`/admin/students/${s.id}`}
+    className="text-indigo-600 hover:underline"
+  ></Link>
                     {userMap.get(s.userId) ?? s.userId}
                   </td>
                   <td className="px-4 py-3 text-slate-600">

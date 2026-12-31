@@ -1,6 +1,6 @@
 import { verifySession } from '@/lib/dal';
 import { logoutAction } from '@/lib/logout-action';
-import Link from 'next/link';
+import { SidebarLink } from '@/components/sidebar-link';
 import {
   HomeIcon,
   UsersIcon,
@@ -27,41 +27,51 @@ export default async function DashboardLayout({
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 px-3 py-3 text-sm">
-          <Link
+          <SidebarLink
             href={`/${role}`}
-            className="flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100"
+            exact
+            icon={<HomeIcon className="h-4 w-4" />}
           >
-            <HomeIcon className="h-4 w-4" />
             Dashboard
-          </Link>
+          </SidebarLink>
 
           {session.role === 'ADMIN' && (
             <>
-              <Link href="/admin/students" className="flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">
-                <UsersIcon className="h-4 w-4" />
+              <SidebarLink
+                href="/admin/students"
+                icon={<UsersIcon className="h-4 w-4" />}
+              >
                 Students
-              </Link>
-              <Link href="/admin/teachers" className="flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">
-                <TeacherIcon className="h-4 w-4" />
+              </SidebarLink>
+              <SidebarLink
+                href="/admin/teachers"
+                icon={<TeacherIcon className="h-4 w-4" />}
+              >
                 Teachers
-              </Link>
-              <Link href="/admin/classes" className="flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">
-                <SchoolIcon className="h-4 w-4" />
+              </SidebarLink>
+              <SidebarLink
+                href="/admin/classes"
+                icon={<SchoolIcon className="h-4 w-4" />}
+              >
                 Classes
-              </Link>
+              </SidebarLink>
             </>
           )}
 
           {session.role === 'TEACHER' && (
             <>
-              <Link href="/teacher/attendance" className="flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">
-                <CheckIcon className="h-4 w-4" />
+              <SidebarLink
+                href="/teacher/attendance"
+                icon={<CheckIcon className="h-4 w-4" />}
+              >
                 Attendance
-              </Link>
-              <Link href="/teacher/grades" className="flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">
-                <ClipboardIcon className="h-4 w-4" />
+              </SidebarLink>
+              <SidebarLink
+                href="/teacher/grades"
+                icon={<ClipboardIcon className="h-4 w-4" />}
+              >
                 Grades
-              </Link>
+              </SidebarLink>
             </>
           )}
         </nav>
