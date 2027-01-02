@@ -63,6 +63,12 @@ export default async function DashboardLayout({
               >
                 Classes
               </SidebarLink>
+              <SidebarLink
+              href="/admin/parents"
+              icon= {<UsersIcon className="h-4 w-4"/>}
+              >
+                Parents
+              </SidebarLink>
             </>
           )}
 

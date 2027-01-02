@@ -80,6 +80,12 @@ export default async function AdminDashboard() {
           >
             Add class
           </Link>
+          <Link
+          href="/admin/parent"
+          className = "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+          >
+            Add Parent
+          </Link>
         </div>
       </div>
 
