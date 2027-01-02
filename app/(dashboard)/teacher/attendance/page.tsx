@@ -1,6 +1,8 @@
 import { requireRole } from '@/lib/dal';
 import { db } from '@/lib/db';
+import Link from 'next/link';
 import { AttendanceForm } from './attendance-form';
+import { deleteAttendanceAction } from './actions';
 
 export default async function AttendancePage() {
   await requireRole(['TEACHER']);
@@ -33,9 +35,7 @@ export default async function AttendancePage() {
 
       <div className="rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-200">
         <div className="px-4 pt-4">
-          <h2 className="text-lg font-semibold text-slate-900">
-            Recent records
-          </h2>
+          <h2 className="text-lg font-semibold text-slate-900">Recent records</h2>
         </div>
 
         {records.length === 0 ? (
@@ -47,6 +47,7 @@ export default async function AttendancePage() {
                 <th className="px-4 py-3 font-medium">Student</th>
                 <th className="px-4 py-3 font-medium">Date</th>
                 <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -73,6 +74,25 @@ export default async function AttendancePage() {
                     >
                       {r.status}
                     </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex justify-end gap-2">
+                      <Link
+                        href={`/teacher/attendance/${r.id}/edit`}
+                        className="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50"
+                      >
+                        Edit
+                      </Link>
+                      <form action={deleteAttendanceAction}>
+                        <input type="hidden" name="id" value={r.id} />
+                        <button
+                          type="submit"
+                          className="rounded-md border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50"
+                        >
+                          Delete
+                        </button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               ))}

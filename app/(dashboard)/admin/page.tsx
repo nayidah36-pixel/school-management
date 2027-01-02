@@ -27,9 +27,14 @@ export default async function AdminDashboard() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Admin Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Signed in as <span className="font-medium text-slate-800">{session.email}</span>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          Admin Dashboard
+        </h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Signed in as{' '}
+          <span className="font-medium text-slate-800 dark:text-slate-200">
+            {session.email}
+          </span>
         </p>
       </div>
 
@@ -39,17 +44,23 @@ export default async function AdminDashboard() {
           <Link
             key={s.label}
             href={s.href}
-            className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md"
+            className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md dark:bg-slate-800 dark:ring-slate-700"
           >
-            <p className="text-sm text-slate-500">{s.label}</p>
-            <p className="mt-1 text-3xl font-bold text-slate-900">{s.value}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              {s.label}
+            </p>
+            <p className="mt-1 text-3xl font-bold text-slate-900 dark:text-slate-100">
+              {s.value}
+            </p>
           </Link>
         ))}
       </div>
 
       {/* Quick actions */}
-      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-        <h2 className="text-lg font-semibold text-slate-900">Quick actions</h2>
+      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          Quick actions
+        </h2>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="/admin/students/new"
@@ -73,36 +84,41 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Recent students */}
-      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Recent students
           </h2>
           <Link
             href="/admin/students"
-            className="text-sm font-medium text-indigo-600 hover:underline"
+            className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
             View all
           </Link>
         </div>
 
         {recentStudents.length === 0 ? (
-          <p className="text-sm text-slate-500">No students yet.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            No students yet.
+          </p>
         ) : (
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-slate-500">
+              <tr className="border-b border-slate-200 text-left text-slate-500 dark:border-slate-700 dark:text-slate-400">
                 <th className="py-2 font-medium">Student</th>
                 <th className="py-2 font-medium">Class</th>
               </tr>
             </thead>
             <tbody>
               {recentStudents.map((s) => (
-                <tr key={s.id} className="border-b border-slate-100">
-                  <td className="py-2.5 text-slate-800">
+                <tr
+                  key={s.id}
+                  className="border-b border-slate-100 dark:border-slate-700"
+                >
+                  <td className="py-2.5 text-slate-800 dark:text-slate-200">
                     {userMap.get(s.userId) ?? s.userId}
                   </td>
-                  <td className="py-2.5 text-slate-600">
+                  <td className="py-2.5 text-slate-600 dark:text-slate-400">
                     {s.classId ? (classMap.get(s.classId) ?? s.classId) : '—'}
                   </td>
                 </tr>

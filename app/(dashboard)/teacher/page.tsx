@@ -14,25 +14,25 @@ export default async function TeacherDashboard() {
 
   const userMap = new Map(users.map((u) => [u.id, u.email]));
 
+  // Today's attendance
+  const today = new Date();
+  const isToday = (d: Date) =>
+    d.getFullYear() === today.getFullYear() &&
+    d.getMonth() === today.getMonth() &&
+    d.getDate() === today.getDate();
+
+  const todayAttendance = attendance.filter((a) => isToday(new Date(a.date)));
+  const presentToday = todayAttendance.filter((a) => a.status === 'PRESENT').length;
+  const absentToday = todayAttendance.filter((a) => a.status === 'ABSENT').length;
+  const lateToday = todayAttendance.filter((a) => a.status === 'LATE').length;
+
   const recentAttendance = attendance.slice(-5).reverse();
   const recentGrades = grades.slice(-5).reverse();
 
   const stats = [
-    {
-      label: 'Students',
-      value: students.length,
-      hint: 'in your school',
-    },
-    {
-      label: 'Attendance recorded',
-      value: attendance.length,
-      hint: 'all time',
-    },
-    {
-      label: 'Grades recorded',
-      value: grades.length,
-      hint: 'all time',
-    },
+    { label: 'Students', value: students.length, hint: 'in your school' },
+    { label: 'Attendance recorded', value: attendance.length, hint: 'all time' },
+    { label: 'Grades recorded', value: grades.length, hint: 'all time' },
   ];
 
   return (
@@ -43,9 +43,7 @@ export default async function TeacherDashboard() {
         <p className="mt-1 text-sm text-slate-600">
           Signed in as{' '}
           <span className="font-medium text-slate-800">{session.email}</span>
-          {teacher && (
-            <span className="text-slate-400"> · ID {teacher.id}</span>
-          )}
+          {teacher && <span className="text-slate-400"> · ID {teacher.id}</span>}
         </p>
       </div>
 
@@ -61,6 +59,42 @@ export default async function TeacherDashboard() {
             <p className="mt-1 text-xs text-slate-400">{s.hint}</p>
           </div>
         ))}
+      </div>
+
+      {/* Today's attendance summary */}
+      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Today's attendance
+          </h2>
+          <Link
+            href="/teacher/attendance"
+            className="text-sm font-medium text-indigo-600 hover:underline"
+          >
+            Record attendance
+          </Link>
+        </div>
+
+        {todayAttendance.length === 0 ? (
+          <p className="mt-4 text-sm text-slate-500">
+            No attendance recorded today yet.
+          </p>
+        ) : (
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-xl bg-emerald-50 p-4">
+              <p className="text-2xl font-bold text-emerald-700">{presentToday}</p>
+              <p className="text-xs text-slate-600">Present</p>
+            </div>
+            <div className="rounded-xl bg-rose-50 p-4">
+              <p className="text-2xl font-bold text-rose-700">{absentToday}</p>
+              <p className="text-xs text-slate-600">Absent</p>
+            </div>
+            <div className="rounded-xl bg-amber-50 p-4">
+              <p className="text-2xl font-bold text-amber-700">{lateToday}</p>
+              <p className="text-xs text-slate-600">Late</p>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Quick actions */}

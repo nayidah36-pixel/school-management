@@ -1,6 +1,7 @@
 import { verifySession } from '@/lib/dal';
 import { logoutAction } from '@/lib/logout-action';
 import { SidebarLink } from '@/components/sidebar-link';
+import { ThemeToggle } from '@/components/theme-toggle';
 import {
   HomeIcon,
   UsersIcon,
@@ -19,11 +20,18 @@ export default async function DashboardLayout({
   const role = session.role.toLowerCase();
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <aside className="flex w-60 flex-col border-r border-slate-200 bg-white">
-        <div className="border-b border-slate-100 px-5 py-4">
-          <p className="text-sm font-bold text-slate-800">School MS</p>
-          <p className="text-xs text-slate-500">Management Portal</p>
+    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-900">
+      <aside className="flex w-60 flex-col border-r border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-700">
+          <div>
+            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+              School MS
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Management Portal
+            </p>
+          </div>
+          <ThemeToggle />
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 px-3 py-3 text-sm">
@@ -76,12 +84,14 @@ export default async function DashboardLayout({
           )}
         </nav>
 
-        <div className="border-t border-slate-100 p-4">
-          <p className="truncate text-xs text-slate-600">{session.email}</p>
+        <div className="border-t border-slate-100 p-4 dark:border-slate-700">
+          <p className="truncate text-xs text-slate-600 dark:text-slate-300">
+            {session.email}
+          </p>
           <form action={logoutAction} className="mt-2">
             <button
               type="submit"
-              className="w-full rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50"
+              className="w-full rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
             >
               Sign out
             </button>
@@ -89,7 +99,7 @@ export default async function DashboardLayout({
         </div>
       </aside>
 
-      <main className="flex-1 p-6">{children}</main>
+      <main className="flex-1 p-6 dark:bg-slate-900">{children}</main>
     </div>
   );
 }

@@ -1,9 +1,10 @@
 import { LoginForm } from './login-form';
 import Link from 'next/link';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-900">
       {/* Left: school imagery */}
       <div className="relative hidden w-1/2 lg:block">
         <div
@@ -41,17 +42,26 @@ export default function LoginPage() {
       {/* Right: form */}
       <div className="flex flex-1 items-center justify-center px-6 py-12">
         <div className="w-full max-w-sm">
-          <div className="mb-8 lg:hidden">
+          <div className="mb-8 flex items-center justify-between lg:hidden">
             <Link href="/" className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
                 S
               </span>
-              <span className="text-lg font-bold text-slate-800">School MS</span>
+              <span className="text-lg font-bold text-slate-800 dark:text-slate-100">
+                School MS
+              </span>
             </Link>
+            <ThemeToggle />
           </div>
 
-          <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <div className="mb-2 hidden justify-end lg:flex">
+            <ThemeToggle />
+          </div>
+
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+            Sign in
+          </h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Enter the email linked to your school account.
           </p>
 
@@ -59,14 +69,14 @@ export default function LoginPage() {
             <LoginForm />
           </div>
 
-          <p className="mt-6 text-center text-xs text-slate-500">
+          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
             Need an account? Contact your school administrator.
           </p>
 
           <p className="mt-4 text-center">
             <Link
               href="/"
-              className="text-xs font-medium text-indigo-600 hover:underline"
+              className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
             >
               ← Back to home
             </Link>

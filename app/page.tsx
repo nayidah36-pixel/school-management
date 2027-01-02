@@ -1,20 +1,24 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
       {/* Top bar */}
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
             S
           </span>
-          <span className="text-lg font-bold text-slate-800">School MS</span>
+          <span className="text-lg font-bold text-slate-800 dark:text-slate-100">
+            School MS
+          </span>
         </div>
         <nav className="flex items-center gap-3">
+          <ThemeToggle />
           <Link
             href="/auth/login"
-            className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             Sign in
           </Link>
@@ -73,10 +77,14 @@ export default function HomePage() {
           ].map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200"
+              className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
             >
-              <h3 className="font-semibold text-slate-800">{f.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{f.text}</p>
+              <h3 className="font-semibold text-slate-800 dark:text-slate-100">
+                {f.title}
+              </h3>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                {f.text}
+              </p>
             </div>
           ))}
         </div>
@@ -99,8 +107,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-slate-500">
+      <footer className="border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-slate-500 dark:text-slate-400">
           © {new Date().getFullYear()} School MS Portal
         </div>
       </footer>
