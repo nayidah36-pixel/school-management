@@ -1,13 +1,13 @@
 import { requireRole } from '@/lib/dal';
 import { db } from '@/lib/db';
 import Link from 'next/link';
+import { deleteTeacherAction } from './actions';
 
 export default async function TeachersPage() {
   await requireRole(['ADMIN']);
 
   const teachers = await db.orm.Teacher.all();
   const users = await db.orm.User.all();
-
   const userMap = new Map(users.map((u) => [u.id, u.email]));
 
   return (
@@ -23,7 +23,7 @@ export default async function TeachersPage() {
         </div>
         <Link
           href="/admin/teachers/new"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
         >
           Add teacher
         </Link>
@@ -40,6 +40,7 @@ export default async function TeachersPage() {
               <tr className="border-b border-slate-200 text-left text-slate-500 dark:border-slate-700 dark:text-slate-400">
                 <th className="px-4 py-3 font-medium">Teacher</th>
                 <th className="px-4 py-3 font-medium">ID</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -53,6 +54,25 @@ export default async function TeachersPage() {
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-slate-400 dark:text-slate-500">
                     {t.id}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex justify-end gap-2">
+                      <Link
+                        href={`/admin/teachers/${t.id}/edit`}
+                        className="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
+                      >
+                        Edit
+                      </Link>
+                      <form action={deleteTeacherAction}>
+                        <input type="hidden" name="id" value={t.id} />
+                        <button
+                          type="submit"
+                          className="rounded-md border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950"
+                        >
+                          Delete
+                        </button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               ))}

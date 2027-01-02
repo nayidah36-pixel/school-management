@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { deleteStudentAction } from './actions';
 
 type StudentRow = {
   id: string;
@@ -35,7 +36,6 @@ export function StudentsTable({ students }: { students: StudentRow[] }) {
           placeholder="Search by email…"
           className="w-full max-w-xs rounded-lg border-2 border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:ring-indigo-900"
         />
-
         <select
           value={classFilter}
           onChange={(e) => setClassFilter(e.target.value)}
@@ -66,6 +66,7 @@ export function StudentsTable({ students }: { students: StudentRow[] }) {
                 <th className="px-4 py-3 font-medium">Student</th>
                 <th className="px-4 py-3 font-medium">Class</th>
                 <th className="px-4 py-3 font-medium">ID</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -93,6 +94,25 @@ export function StudentsTable({ students }: { students: StudentRow[] }) {
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-slate-400 dark:text-slate-500">
                     {s.id}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex justify-end gap-2">
+                      <Link
+                        href={`/admin/students/${s.id}/edit`}
+                        className="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
+                      >
+                        Edit
+                      </Link>
+                      <form action={deleteStudentAction}>
+                        <input type="hidden" name="id" value={s.id} />
+                        <button
+                          type="submit"
+                          className="rounded-md border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950"
+                        >
+                          Delete
+                        </button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               ))}

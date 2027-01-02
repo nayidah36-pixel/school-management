@@ -1,6 +1,7 @@
 import { requireRole } from '@/lib/dal';
 import { db } from '@/lib/db';
 import Link from 'next/link';
+import { deleteParentAction } from './actions';
 
 export default async function ParentsPage() {
   await requireRole(['ADMIN']);
@@ -52,6 +53,7 @@ export default async function ParentsPage() {
                 <th className="px-4 py-3 font-medium">Parent</th>
                 <th className="px-4 py-3 font-medium">Children</th>
                 <th className="px-4 py-3 font-medium">ID</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -76,6 +78,25 @@ export default async function ParentsPage() {
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-400 dark:text-slate-500">
                       {p.id}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end gap-2">
+                        <Link
+                          href={`/admin/parents/${p.id}/edit`}
+                          className="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
+                        >
+                          Edit
+                        </Link>
+                        <form action={deleteParentAction}>
+                          <input type="hidden" name="id" value={p.id} />
+                          <button
+                            type="submit"
+                            className="rounded-md border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950"
+                          >
+                            Delete
+                          </button>
+                        </form>
+                      </div>
                     </td>
                   </tr>
                 );

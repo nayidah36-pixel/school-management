@@ -1,6 +1,7 @@
 import { requireRole } from '@/lib/dal';
 import { db } from '@/lib/db';
 import Link from 'next/link';
+import { deleteClassAction } from './actions';
 
 export default async function ClassesPage() {
   await requireRole(['ADMIN']);
@@ -34,7 +35,7 @@ export default async function ClassesPage() {
         </div>
         <Link
           href="/admin/classes/new"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
         >
           Add class
         </Link>
@@ -52,6 +53,7 @@ export default async function ClassesPage() {
                 <th className="px-4 py-3 font-medium">Class</th>
                 <th className="px-4 py-3 font-medium">Teachers</th>
                 <th className="px-4 py-3 font-medium">ID</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -74,11 +76,32 @@ export default async function ClassesPage() {
                       {labels.length > 0 ? (
                         labels.join(', ')
                       ) : (
-                        <span className="text-slate-400 dark:text-slate-500">No teacher</span>
+                        <span className="text-slate-400 dark:text-slate-500">
+                          No teacher
+                        </span>
                       )}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-400 dark:text-slate-500">
                       {c.id}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end gap-2">
+                        <Link
+                          href={`/admin/classes/${c.id}/edit`}
+                          className="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700"
+                        >
+                          Edit
+                        </Link>
+                        <form action={deleteClassAction}>
+                          <input type="hidden" name="id" value={c.id} />
+                          <button
+                            type="submit"
+                            className="rounded-md border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950"
+                          >
+                            Delete
+                          </button>
+                        </form>
+                      </div>
                     </td>
                   </tr>
                 );
